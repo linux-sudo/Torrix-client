@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.21)
+project(Torrix LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+find_package(Qt5 5.15 REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickControls2)
+find_package(LibtorrentRasterbar CONFIG REQUIRED)
+add_executable(Torrix WIN32 src/main.cpp src/TorrentSession.cpp src/TorrentSession.h qml/qml.qrc)
+# Target Windows 7
+target_compile_definitions(Torrix PRIVATE _WIN32_WINNT=0x0601 WINVER=0x0601 QT_DEPRECATED_WARNINGS)
+target_link_libraries(Torrix PRIVATE Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Qml Qt5::Quick Qt5::QuickControls2 LibtorrentRasterbar::torrent-rasterbar)
