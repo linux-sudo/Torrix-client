@@ -13,4 +13,3 @@ Qt 5.15.2 "MSVC 2019 32-bit" kit (C:\Qt\5.15.2\msvc2019).
 4. build\Release\Torrix.exe
 
 On Windows 7 install: Service Pack 1, KB2999226 and the VC++ 2015-2019 x86 redistributable.
-If the window is blank, run: set QT_QUICK_BACKEND=software
