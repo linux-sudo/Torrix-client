@@ -6,6 +6,7 @@
 #include <libtorrent/magnet_uri.hpp>
 #include <libtorrent/settings_pack.hpp>
 #include <libtorrent/torrent_info.hpp>
+#include <libtorrent/load_torrent.hpp>
 #include <libtorrent/torrent_status.hpp>
 
 static lt::settings_pack makePack() {
@@ -70,12 +71,14 @@ void TorrentSession::addMagnet(const QString &uri) {
 }
 
 void TorrentSession::addFile(const QUrl &file) {
-    lt::error_code ec;
-    lt::add_torrent_params p;
-    p.ti = std::make_shared<lt::torrent_info>(file.toLocalFile().toStdString(), ec);
-    if (ec) return;
-    p.save_path = savePath_.toStdString();
-    ses_.add_torrent(p, ec);
+    try {
+        lt::add_torrent_params p = lt::load_torrent_file(file.toLocalFile().toStdString());
+        p.save_path = savePath_.toStdString();
+        lt::error_code ec;
+        ses_.add_torrent(p, ec);
+    } catch (...) {
+        // invalid or unreadable .torrent file: ignore
+    }
 }
 
 void TorrentSession::pause(int i) {
